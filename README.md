@@ -47,7 +47,7 @@ A structured extraction prompt instructed the model to:
 - Convert follow-up duration to days consistently
 
 ### 2. LLM Extraction Pipeline
-- Model: llama-3.3-70b-versatile via Groq API
+- Model: openai/gpt-oss-120b via Groq API (changed from llama-3.3-70b-versatile, which Groq retired on 16 August 2026)
 - Temperature: 0.0 for deterministic outputs
 - 20 notes processed sequentially with parse error handling
 - 20/20 notes parsed successfully on first pass
@@ -141,7 +141,7 @@ chief_complaint, diagnosis, follow_up_days
 | Tool | Purpose |
 |---|---|
 | Python | Core language |
-| Groq API | LLM inference (llama-3.3-70b-versatile) |
+| Groq API | LLM inference (openai/gpt-oss-120b) |
 | Pandas | Data manipulation and scoring |
 | Matplotlib | Visualisation |
 | Seaborn | Statistical plots |

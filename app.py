@@ -88,15 +88,19 @@ def get_groq_client():
     return Groq(api_key=api_key)
 
 
+MODEL = "openai/gpt-oss-120b"
+
+
 def extract_fields(client, note_text):
     prompt = EXTRACTION_PROMPT.format(note=note_text)
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model=MODEL,
         messages=[{"role": "user", "content": prompt}],
         temperature=0.0,
-        max_tokens=512
+        max_tokens=2048,
+        extra_body={"reasoning_effort": "low"}
     )
-    return response.choices[0].message.content.strip()
+    return (response.choices[0].message.content or "").strip()
 
 
 def parse_json(raw):
@@ -166,7 +170,7 @@ Each extracted field is checked for:
 **Fields extracted:**
 `patient_name` · `gender` · `age` · `visit_date` · `chief_complaint` · `blood_pressure` · `heart_rate` · `temperature` · `diagnosis` · `medications` · `follow_up_days`
 
-**Model:** llama-3.3-70b-versatile via Groq  
+**Model:** openai/gpt-oss-120b via Groq  
 **Temperature:** 0.0 (deterministic)  
 **Hallucination guard:** Model instructed to return null rather than guess
     """)
