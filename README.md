@@ -33,7 +33,7 @@ every field against ground truth using clinically appropriate rules.
 - Notes range from clean and well-structured to ambiguous, incomplete, and poorly formatted
 - 9 of 20 notes contain intentional missing fields (no name, no date, no follow-up)
 - Each note has a corresponding ground truth record for validation scoring
-- Domain: Clinical medicine — Nigerian hospital and PHC setting
+- Domain: Clinical medicine, Nigerian hospital and PHC setting
 
 ---
 
@@ -47,7 +47,7 @@ A structured extraction prompt instructed the model to:
 - Convert follow-up duration to days consistently
 
 ### 2. LLM Extraction Pipeline
-- Model: openai/gpt-oss-120b via Groq API (changed from llama-3.3-70b-versatile, which Groq retired on 16 August 2026)
+- Model for the results below: llama-3.3-70b-versatile via Groq API. Groq retired it on 16 August 2026, so the live app now uses openai/gpt-oss-120b. The results have not been rerun on the new model.
 - Temperature: 0.0 for deterministic outputs
 - 20 notes processed sequentially with parse error handling
 - 20/20 notes parsed successfully on first pass
@@ -104,16 +104,16 @@ All 5 failures were medium risk. Zero hallucinations detected.
 - CN018: Model extracted cause of presentation but omitted specific injuries
 
 **diagnosis (1 failure)**
-- CN005: Model included clinical commentary — "Sepsis, likely urinary source" instead of "Sepsis"
+- CN005: Model included clinical commentary, "Sepsis, likely urinary source" instead of "Sepsis"
 
 **follow_up_days (1 failure)**
-- CN017: Model returned 120 days instead of 28 — confused PCV repeat timing with follow-up schedule
+- CN017: Model returned 120 days instead of 28, confused PCV repeat timing with follow-up schedule
 
 ---
 
 ## Pipeline Recommendations
 
-**Deploy with confidence — 100% accuracy fields:**
+**Deploy with confidence, 100% accuracy fields:**
 patient_name, gender, age, visit_date, blood_pressure, heart_rate, temperature, medications
 
 **Flag for human review:**
@@ -128,7 +128,7 @@ chief_complaint, diagnosis, follow_up_days
 
 ## Key Findings
 
-- Zero hallucinations across 220 fields — the model did not fabricate any clinical values
+- Zero hallucinations across 220 fields, the model did not fabricate any clinical values
 - Structured prompt engineering with explicit null instructions prevented confabulation entirely
 - The model struggles most with chief_complaint in ambiguous or incomplete notes
 - follow_up_days errors stem from unit conversion confusion, fixable with post-processing
@@ -141,7 +141,7 @@ chief_complaint, diagnosis, follow_up_days
 | Tool | Purpose |
 |---|---|
 | Python | Core language |
-| Groq API | LLM inference (openai/gpt-oss-120b) |
+| Groq API | LLM inference (llama-3.3-70b-versatile for the results, openai/gpt-oss-120b in the live app) |
 | Pandas | Data manipulation and scoring |
 | Matplotlib | Visualisation |
 | Seaborn | Statistical plots |
@@ -158,4 +158,4 @@ Data Analyst | Python · SQL · R · Power BI
 
 ## License
 
-MIT License — free to use, adapt, and build on with attribution.
+MIT License, free to use, adapt, and build on with attribution.
