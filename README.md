@@ -83,7 +83,7 @@ export GEMINI_API_KEY=your-key
 make rerun
 ```
 
-This sends the 20 notes in `data/notes.json` to the model, saves every raw answer to `data/results/<model>_<date>.json` with the model name, date and prompt hash, and prints the scores and every failure. `python -m llm_validator report FILE` scores a saved run without calling the API. The model comes from `LLM_MODEL` (default `gemini-3.6-flash`), so a retired model needs a settings change, not a code change. Tests use a fake model and never call the API. CI runs them on Python 3.11 to 3.13, scans the history for secrets and checks that no AI tool is named as author.
+This sends the 20 notes in `data/notes.json` to the model, saves every raw answer to `data/results/<model>_<date>.json` with the model name, date and prompt hash, and prints the scores and every failure. `python -m llm_validator report FILE` scores a saved run without calling the API. The model comes from `LLM_MODEL` (default `gemini-3.6-flash`), so a retired model needs a settings change, not a code change. `LLM_THINKING` sets the reasoning level (default `LOW`, since extraction needs little reasoning; `off` keeps the model default). Tests use a fake model and never call the API. CI runs them on Python 3.11 to 3.13, scans the history for secrets and checks that no AI tool is named as author.
 
 The live app reads `GEMINI_API_KEY` (and optionally `LLM_MODEL`) from Streamlit secrets.
 

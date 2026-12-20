@@ -5,7 +5,7 @@ import time
 from .prompt import build_prompt
 
 DEFAULT_MODEL = "gemini-3.6-flash"
-RETRY_CODES = {429, 500, 502, 503, 504}
+RETRY_CODES = {429, 500, 502, 503}  # not 504: a call that timed out once will time out again
 
 
 def model_name():
@@ -34,18 +34,25 @@ class GeminiClient:
     def extract(self, note_text):
         from google.genai import errors, types
 
+        # Extraction needs no long reasoning. A low thinking level keeps each call fast.
+        # LLM_THINKING can set MINIMAL, LOW, MEDIUM or HIGH, or "off" to leave the model default.
+        level = (os.environ.get("LLM_THINKING") or "LOW").upper()
         settings = {"temperature": 0.0, "response_mime_type": "application/json"}
-        level = os.environ.get("LLM_THINKING")  # optional: MINIMAL, LOW, MEDIUM or HIGH
-        if level:
-            settings["thinking_config"] = types.ThinkingConfig(thinking_level=level.upper())
-        config = types.GenerateContentConfig(**settings)
+        use_thinking = level != "OFF"
         for attempt in range(1, self.max_tries + 1):
+            config = types.GenerateContentConfig(
+                **settings,
+                **({"thinking_config": types.ThinkingConfig(thinking_level=level)} if use_thinking else {}),
+            )
             try:
                 response = self._client.models.generate_content(
                     model=self.model, contents=build_prompt(note_text), config=config
                 )
                 return (response.text or "").strip()
             except errors.APIError as e:
+                if use_thinking and e.code == 400 and "thinking" in str(e).lower():
+                    use_thinking = False  # this model does not accept the setting: retry without it
+                    continue
                 if e.code not in RETRY_CODES or attempt == self.max_tries:
                     raise
                 time.sleep(2**attempt)
