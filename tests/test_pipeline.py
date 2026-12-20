@@ -97,3 +97,16 @@ def test_a_failed_call_is_recorded_and_the_run_continues():
     out = run_extraction(Flaky(), notes)
     assert out[0]["parsed"] is None and "model call failed" in out[0]["parse_error"]
     assert out[1]["parse_error"] is None
+
+
+def test_failed_calls_are_not_scored():
+    from llm_validator.pipeline import evaluate, summarise
+
+    results = [
+        {"id": "A", "parsed": None, "parse_error": "model call failed: ClientError: 429", "ground_truth": {}},
+        {"id": "B", "parsed": {}, "parse_error": None, "ground_truth": {}},
+    ]
+    ev = evaluate(results)
+    s = summarise(ev)
+    assert s["call_failed"] == 1 and s["notes"] == 1
+    assert ev[0]["score"] is None

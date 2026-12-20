@@ -16,7 +16,7 @@ def print_report(run):
     evaluations = evaluate(run["results"])
     s = summarise(evaluations)
     print(f"Model: {run['model']}   Run at: {run['run_at']}")
-    print(f"Notes: {s['notes']}   Fields: {s['fields']}")
+    print(f"Notes scored: {s['notes']}   Fields: {s['fields']}   Not scored (model call failed): {s['call_failed']}")
     print(f"Mean score: {s['mean_score']}%   Median: {s['median_score']}%   Perfect notes: {s['perfect_notes']}/{s['notes']}")
     print("Outcomes: " + ", ".join(f"{k} {v}" for k, v in s["outcomes"].items()))
     print("\nField accuracy:")

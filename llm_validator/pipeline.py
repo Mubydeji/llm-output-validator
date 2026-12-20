@@ -48,13 +48,19 @@ def make_run(client, notes):
 def evaluate(results):
     evaluations = []
     for r in results:
+        if (r.get("parse_error") or "").startswith("model call failed"):
+            # The model never answered (rate limit, timeout). That says nothing about the model, so it is not scored.
+            evaluations.append({"id": r["id"], "fields": {f: "not_scored" for f in FIELDS}, "score": None, "call_failed": True})
+            continue
         fields = validate_record(r["parsed"], r["ground_truth"])
         score = round(sum(v == "correct" for v in fields.values()) / len(FIELDS) * 100, 1)
-        evaluations.append({"id": r["id"], "fields": fields, "score": score})
+        evaluations.append({"id": r["id"], "fields": fields, "score": score, "call_failed": False})
     return evaluations
 
 
 def summarise(evaluations):
+    call_failed = sum(e["call_failed"] for e in evaluations)
+    evaluations = [e for e in evaluations if not e["call_failed"]]
     scores = [e["score"] for e in evaluations]
     outcomes = {o: sum(e["fields"][f] == o for e in evaluations for f in FIELDS) for o in OUTCOMES}
     field_accuracy = {
@@ -63,6 +69,7 @@ def summarise(evaluations):
     }
     return {
         "notes": len(evaluations),
+        "call_failed": call_failed,
         "fields": len(evaluations) * len(FIELDS),
         "mean_score": round(statistics.mean(scores), 1),
         "median_score": statistics.median(scores),
@@ -76,6 +83,8 @@ def failures(results, evaluations):
     """Every field that did not score correct, with the truth and what the model returned."""
     rows = []
     for r, e in zip(results, evaluations):
+        if e["call_failed"]:
+            continue
         for field, outcome in e["fields"].items():
             if outcome != "correct":
                 rows.append({

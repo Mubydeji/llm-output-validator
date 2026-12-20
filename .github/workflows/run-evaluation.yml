@@ -26,6 +26,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LLM_MODEL: ${{ inputs.model }}
+          LLM_DELAY: "6"
         run: |
           test -n "$GEMINI_API_KEY" || { echo "GEMINI_API_KEY secret is not set"; exit 1; }
           if [ -z "$LLM_MODEL" ]; then unset LLM_MODEL; fi

@@ -16,7 +16,7 @@ def model_name():
 class GeminiClient:
     """Sends one note to a Gemini model and returns the raw text answer."""
 
-    def __init__(self, api_key=None, model=None, max_tries=4, timeout_seconds=45):
+    def __init__(self, api_key=None, model=None, max_tries=5, timeout_seconds=45):
         api_key = api_key or os.environ.get("GEMINI_API_KEY")
         if not api_key:
             raise RuntimeError("No Gemini key found. Set the GEMINI_API_KEY environment variable.")
@@ -48,6 +48,9 @@ class GeminiClient:
                 response = self._client.models.generate_content(
                     model=self.model, contents=build_prompt(note_text), config=config
                 )
+                pause = float(os.environ.get("LLM_DELAY") or 0)  # spacing between calls, to stay under rate limits
+                if pause:
+                    time.sleep(pause)
                 return (response.text or "").strip()
             except errors.APIError as e:
                 if use_thinking and e.code == 400 and "thinking" in str(e).lower():
@@ -55,7 +58,7 @@ class GeminiClient:
                     continue
                 if e.code not in RETRY_CODES or attempt == self.max_tries:
                     raise
-                time.sleep(2**attempt)
+                time.sleep(20 * attempt if e.code == 429 else 2**attempt)
 
 
 class FakeClient:
