@@ -80,3 +80,20 @@ def test_gemini_client_needs_a_key(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     with pytest.raises(RuntimeError, match="GEMINI_API_KEY"):
         GeminiClient()
+
+
+def test_a_failed_call_is_recorded_and_the_run_continues():
+    from llm_validator.pipeline import run_extraction
+
+    class Flaky:
+        model = "fake"
+
+        def extract(self, text):
+            if text == "bad":
+                raise RuntimeError("504 DEADLINE_EXCEEDED")
+            return "{}"
+
+    notes = [{"id": "A", "note": "bad", "ground_truth": {}}, {"id": "B", "note": "ok", "ground_truth": {}}]
+    out = run_extraction(Flaky(), notes)
+    assert out[0]["parsed"] is None and "model call failed" in out[0]["parse_error"]
+    assert out[1]["parse_error"] is None

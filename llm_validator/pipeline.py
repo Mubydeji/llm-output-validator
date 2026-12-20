@@ -17,11 +17,14 @@ def load_notes(path=NOTES_PATH):
 
 
 def run_extraction(client, notes):
-    """Send every note to the model. A note that fails to parse is kept, with its error."""
+    """Send every note to the model. A note that fails (call or parse) is kept, with its error."""
     results = []
     for record in notes:
-        raw = client.extract(record["note"])
-        parsed, error = parse_json(raw)
+        try:
+            raw = client.extract(record["note"])
+            parsed, error = parse_json(raw)
+        except Exception as e:  # the call failed after its retries: keep going, and record why
+            raw, parsed, error = "", None, f"model call failed: {type(e).__name__}: {e}"[:300]
         results.append({
             "id": record["id"],
             "raw_output": raw,

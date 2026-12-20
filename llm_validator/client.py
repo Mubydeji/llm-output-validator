@@ -5,7 +5,7 @@ import time
 from .prompt import build_prompt
 
 DEFAULT_MODEL = "gemini-3.6-flash"
-RETRY_CODES = {429, 500, 502, 503}  # not 504: a call that timed out once will time out again
+RETRY_CODES = {429, 500, 502, 503, 504}
 
 
 def model_name():
