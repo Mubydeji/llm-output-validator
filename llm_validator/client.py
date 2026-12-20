@@ -4,7 +4,7 @@ import time
 
 from .prompt import build_prompt
 
-DEFAULT_MODEL = "gemini-3.8-flash"
+DEFAULT_MODEL = "gemini-3.6-flash"
 RETRY_CODES = {429, 500, 502, 503, 504}
 
 

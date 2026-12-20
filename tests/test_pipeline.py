@@ -72,8 +72,8 @@ def test_failures_report_truth_and_model_value(notes):
 def test_model_is_set_by_environment(monkeypatch):
     monkeypatch.delenv("LLM_MODEL", raising=False)
     assert model_name() == DEFAULT_MODEL
-    monkeypatch.setenv("LLM_MODEL", "gemini-3.6-flash")
-    assert model_name() == "gemini-3.6-flash"
+    monkeypatch.setenv("LLM_MODEL", "gemini-3.5-flash-lite")
+    assert model_name() == "gemini-3.5-flash-lite"
 
 
 def test_gemini_client_needs_a_key(monkeypatch):
