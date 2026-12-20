@@ -16,20 +16,29 @@ def model_name():
 class GeminiClient:
     """Sends one note to a Gemini model and returns the raw text answer."""
 
-    def __init__(self, api_key=None, model=None, max_tries=4):
+    def __init__(self, api_key=None, model=None, max_tries=4, timeout_seconds=45):
         api_key = api_key or os.environ.get("GEMINI_API_KEY")
         if not api_key:
             raise RuntimeError("No Gemini key found. Set the GEMINI_API_KEY environment variable.")
         from google import genai  # imported here so tests and CI never need a key or network
 
-        self._client = genai.Client(api_key=api_key)
+        from google.genai import types
+
+        # A call that never answers must fail, not hang. The timeout is in milliseconds.
+        self._client = genai.Client(
+            api_key=api_key, http_options=types.HttpOptions(timeout=int(timeout_seconds * 1000))
+        )
         self.model = model or model_name()
         self.max_tries = max_tries
 
     def extract(self, note_text):
         from google.genai import errors, types
 
-        config = types.GenerateContentConfig(temperature=0.0, response_mime_type="application/json")
+        settings = {"temperature": 0.0, "response_mime_type": "application/json"}
+        level = os.environ.get("LLM_THINKING")  # optional: MINIMAL, LOW, MEDIUM or HIGH
+        if level:
+            settings["thinking_config"] = types.ThinkingConfig(thinking_level=level.upper())
+        config = types.GenerateContentConfig(**settings)
         for attempt in range(1, self.max_tries + 1):
             try:
                 response = self._client.models.generate_content(

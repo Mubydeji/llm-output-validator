@@ -123,7 +123,11 @@ if run:
         st.stop()
 
     with st.spinner("Sending note to LLM and extracting fields..."):
-        raw_output  = client.extract(note_text)
+        try:
+            raw_output = client.extract(note_text)
+        except Exception as e:
+            st.error(f"The model call failed: {type(e).__name__}: {e}")
+            st.stop()
         parsed, err = parse_json(raw_output)
 
     if err or not parsed:
