@@ -1,0 +1,613 @@
+{
+  "model": "gemini-3.6-flash",
+  "run_at": "2026-12-20T16:24:53+00:00",
+  "prompt_sha256": "cadf628d98acd009f48329d2a395c63be594edb1fc45dc4c902e30e092b60c2e",
+  "results": [
+    {
+      "id": "CN001",
+      "raw_output": "{\n  \"patient_name\": \"James Okafor\",\n  \"gender\": \"Male\",\n  \"age\": 45,\n  \"visit_date\": \"12/03/2024\",\n  \"chief_complaint\": \"persistent chest pain for 3 days\",\n  \"blood_pressure\": \"145/92\",\n  \"heart_rate\": 88,\n  \"temperature\": 37.1,\n  \"diagnosis\": \"Hypertensive heart disease\",\n  \"medications\": [\n    \"Amlodipine 5mg\",\n    \"Lisinopril 10mg\"\n  ],\n  \"follow_up_days\": 14\n}",
+      "parsed": {
+        "patient_name": "James Okafor",
+        "gender": "Male",
+        "age": 45,
+        "visit_date": "12/03/2024",
+        "chief_complaint": "persistent chest pain for 3 days",
+        "blood_pressure": "145/92",
+        "heart_rate": 88,
+        "temperature": 37.1,
+        "diagnosis": "Hypertensive heart disease",
+        "medications": [
+          "Amlodipine 5mg",
+          "Lisinopril 10mg"
+        ],
+        "follow_up_days": 14
+      },
+      "parse_error": null,
+      "ground_truth": {
+        "patient_name": "James Okafor",
+        "gender": "Male",
+        "age": 45,
+        "visit_date": "12/03/2024",
+        "chief_complaint": "persistent chest pain for 3 days",
+        "blood_pressure": "145/92",
+        "heart_rate": 88,
+        "temperature": 37.1,
+        "diagnosis": "Hypertensive heart disease",
+        "medications": [
+          "Amlodipine 5mg",
+          "Lisinopril 10mg"
+        ],
+        "follow_up_days": 14
+      }
+    },
+    {
+      "id": "CN002",
+      "raw_output": "{\n  \"patient_name\": \"Amina Bello\",\n  \"gender\": \"Female\",\n  \"age\": 32,\n  \"visit_date\": \"05/07/2024\",\n  \"chief_complaint\": \"severe headache and vomiting\",\n  \"blood_pressure\": \"110/70\",\n  \"heart_rate\": 76,\n  \"temperature\": 38.4,\n  \"diagnosis\": \"Migraine with aura\",\n  \"medications\": [\n    \"Sumatriptan 50mg\",\n    \"Metoclopramide 10mg\"\n  ],\n  \"follow_up_days\": 7\n}",
+      "parsed": {
+        "patient_name": "Amina Bello",
+        "gender": "Female",
+        "age": 32,
+        "visit_date": "05/07/2024",
+        "chief_complaint": "severe headache and vomiting",
+        "blood_pressure": "110/70",
+        "heart_rate": 76,
+        "temperature": 38.4,
+        "diagnosis": "Migraine with aura",
+        "medications": [
+          "Sumatriptan 50mg",
+          "Metoclopramide 10mg"
+        ],
+        "follow_up_days": 7
+      },
+      "parse_error": null,
+      "ground_truth": {
+        "patient_name": "Amina Bello",
+        "gender": "Female",
+        "age": 32,
+        "visit_date": "05/07/2024",
+        "chief_complaint": "severe headache and vomiting",
+        "blood_pressure": "110/70",
+        "heart_rate": 76,
+        "temperature": 38.4,
+        "diagnosis": "Migraine with aura",
+        "medications": [
+          "Sumatriptan 50mg",
+          "Metoclopramide 10mg"
+        ],
+        "follow_up_days": 7
+      }
+    },
+    {
+      "id": "CN003",
+      "raw_output": "{\n  \"patient_name\": \"Chukwuemeka Eze\",\n  \"gender\": \"Male\",\n  \"age\": 58,\n  \"visit_date\": \"20/01/2024\",\n  \"chief_complaint\": \"Difficulty breathing, swollen legs, fatigue for 2 weeks\",\n  \"blood_pressure\": \"160/100\",\n  \"heart_rate\": 92,\n  \"temperature\": 36.8,\n  \"diagnosis\": \"Congestive heart failure\",\n  \"medications\": [\n    \"Furosemide 40mg\",\n    \"Spironolactone 25mg\",\n    \"Digoxin 0.25mg\"\n  ],\n  \"follow_up_days\": 21\n}",
+      "parsed": {
+        "patient_name": "Chukwuemeka Eze",
+        "gender": "Male",
+        "age": 58,
+        "visit_date": "20/01/2024",
+        "chief_complaint": "Difficulty breathing, swollen legs, fatigue for 2 weeks",
+        "blood_pressure": "160/100",
+        "heart_rate": 92,
+        "temperature": 36.8,
+        "diagnosis": "Congestive heart failure",
+        "medications": [
+          "Furosemide 40mg",
+          "Spironolactone 25mg",
+          "Digoxin 0.25mg"
+        ],
+        "follow_up_days": 21
+      },
+      "parse_error": null,
+      "ground_truth": {
+        "patient_name": "Chukwuemeka Eze",
+        "gender": "Male",
+        "age": 58,
+        "visit_date": "20/01/2024",
+        "chief_complaint": "difficulty breathing, swollen legs, fatigue",
+        "blood_pressure": "160/100",
+        "heart_rate": 92,
+        "temperature": 36.8,
+        "diagnosis": "Congestive heart failure",
+        "medications": [
+          "Furosemide 40mg",
+          "Spironolactone 25mg",
+          "Digoxin 0.25mg"
+        ],
+        "follow_up_days": 21
+      }
+    },
+    {
+      "id": "CN004",
+      "raw_output": "{\n  \"patient_name\": \"Fatima Abdullahi\",\n  \"gender\": \"Female\",\n  \"age\": 27,\n  \"visit_date\": \"15/09/2024\",\n  \"chief_complaint\": \"lower abdominal pain and vaginal discharge x 5 days\",\n  \"blood_pressure\": \"118/76\",\n  \"heart_rate\": 80,\n  \"temperature\": 37.9,\n  \"diagnosis\": \"Pelvic inflammatory disease\",\n  \"medications\": [\n    \"Doxycycline 100mg\",\n    \"Metronidazole 400mg\"\n  ],\n  \"follow_up_days\": 14\n}",
+      "parsed": {
+        "patient_name": "Fatima Abdullahi",
+        "gender": "Female",
+        "age": 27,
+        "visit_date": "15/09/2024",
+        "chief_complaint": "lower abdominal pain and vaginal discharge x 5 days",
+        "blood_pressure": "118/76",
+        "heart_rate": 80,
+        "temperature": 37.9,
+        "diagnosis": "Pelvic inflammatory disease",
+        "medications": [
+          "Doxycycline 100mg",
+          "Metronidazole 400mg"
+        ],
+        "follow_up_days": 14
+      },
+      "parse_error": null,
+      "ground_truth": {
+        "patient_name": "Fatima Abdullahi",
+        "gender": "Female",
+        "age": 27,
+        "visit_date": "15/09/2024",
+        "chief_complaint": "lower abdominal pain and vaginal discharge",
+        "blood_pressure": "118/76",
+        "heart_rate": 80,
+        "temperature": 37.9,
+        "diagnosis": "Pelvic inflammatory disease",
+        "medications": [
+          "Doxycycline 100mg",
+          "Metronidazole 400mg"
+        ],
+        "follow_up_days": 14
+      }
+    },
+    {
+      "id": "CN005",
+      "raw_output": "{\n  \"patient_name\": null,\n  \"gender\": \"Male\",\n  \"age\": 70,\n  \"visit_date\": null,\n  \"chief_complaint\": \"confusion and fever\",\n  \"blood_pressure\": null,\n  \"heart_rate\": 100,\n  \"temperature\": 39.2,\n  \"diagnosis\": \"Sepsis, likely urinary source\",\n  \"medications\": [\n    \"IV Ceftriaxone 2g\"\n  ],\n  \"follow_up_days\": null\n}",
+      "parsed": {
+        "patient_name": null,
+        "gender": "Male",
+        "age": 70,
+        "visit_date": null,
+        "chief_complaint": "confusion and fever",
+        "blood_pressure": null,
+        "heart_rate": 100,
+        "temperature": 39.2,
+        "diagnosis": "Sepsis, likely urinary source",
+        "medications": [
+          "IV Ceftriaxone 2g"
+        ],
+        "follow_up_days": null
+      },
+      "parse_error": null,
+      "ground_truth": {
+        "patient_name": null,
+        "gender": "Male",
+        "age": 70,
+        "visit_date": null,
+        "chief_complaint": "confusion and fever",
+        "blood_pressure": null,
+        "heart_rate": 100,
+        "temperature": 39.2,
+        "diagnosis": "Sepsis",
+        "medications": [
+          "Ceftriaxone 2g"
+        ],
+        "follow_up_days": null
+      }
+    },
+    {
+      "id": "CN006",
+      "raw_output": "{\n  \"patient_name\": \"Ngozi Okonkwo\",\n  \"gender\": \"Female\",\n  \"age\": 41,\n  \"visit_date\": \"03/11/2024\",\n  \"chief_complaint\": \"routine diabetes review\",\n  \"blood_pressure\": \"126/82\",\n  \"heart_rate\": 74,\n  \"temperature\": 36.5,\n  \"diagnosis\": \"Type 2 Diabetes Mellitus, poorly controlled\",\n  \"medications\": [\n    \"Metformin 1g\",\n    \"Glibenclamide 5mg\",\n    \"Empagliflozin 10mg\"\n  ],\n  \"follow_up_days\": 30\n}",
+      "parsed": {
+        "patient_name": "Ngozi Okonkwo",
+        "gender": "Female",
+        "age": 41,
+        "visit_date": "03/11/2024",
+        "chief_complaint": "routine diabetes review",
+        "blood_pressure": "126/82",
+        "heart_rate": 74,
+        "temperature": 36.5,
+        "diagnosis": "Type 2 Diabetes Mellitus, poorly controlled",
+        "medications": [
+          "Metformin 1g",
+          "Glibenclamide 5mg",
+          "Empagliflozin 10mg"
+        ],
+        "follow_up_days": 30
+      },
+      "parse_error": null,
+      "ground_truth": {
+        "patient_name": "Ngozi Okonkwo",
+        "gender": "Female",
+        "age": 41,
+        "visit_date": "03/11/2024",
+        "chief_complaint": "routine diabetes review",
+        "blood_pressure": "126/82",
+        "heart_rate": 74,
+        "temperature": 36.5,
+        "diagnosis": "Type 2 Diabetes Mellitus",
+        "medications": [
+          "Metformin 1g",
+          "Glibenclamide 5mg",
+          "Empagliflozin 10mg"
+        ],
+        "follow_up_days": 30
+      }
+    },
+    {
+      "id": "CN007",
+      "raw_output": "{\n  \"patient_name\": \"Ibrahim Musa\",\n  \"gender\": \"Male\",\n  \"age\": 63,\n  \"visit_date\": \"22/08/2024\",\n  \"chief_complaint\": \"Polyuria, polydipsia, blurred vision — 3 weeks duration\",\n  \"blood_pressure\": \"138/86\",\n  \"heart_rate\": 82,\n  \"temperature\": 36.9,\n  \"diagnosis\": \"Type 2 Diabetes Mellitus\",\n  \"medications\": [\n    \"Metformin 500mg\"\n  ],\n  \"follow_up_days\": 28\n}",
+      "parsed": {
+        "patient_name": "Ibrahim Musa",
+        "gender": "Male",
+        "age": 63,
+        "visit_date": "22/08/2024",
+        "chief_complaint": "Polyuria, polydipsia, blurred vision — 3 weeks duration",
+        "blood_pressure": "138/86",
+        "heart_rate": 82,
+        "temperature": 36.9,
+        "diagnosis": "Type 2 Diabetes Mellitus",
+        "medications": [
+          "Metformin 500mg"
+        ],
+        "follow_up_days": 28
+      },
+      "parse_error": null,
+      "ground_truth": {
+        "patient_name": "Ibrahim Musa",
+        "gender": "Male",
+        "age": 63,
+        "visit_date": "22/08/2024",
+        "chief_complaint": "polyuria, polydipsia, blurred vision",
+        "blood_pressure": "138/86",
+        "heart_rate": 82,
+        "temperature": 36.9,
+        "diagnosis": "Type 2 Diabetes Mellitus",
+        "medications": [
+          "Metformin 500mg"
+        ],
+        "follow_up_days": 28
+      }
+    },
+    {
+      "id": "CN008",
+      "raw_output": "{\n  \"patient_name\": \"Blessing Nwosu\",\n  \"gender\": \"Female\",\n  \"age\": 19,\n  \"visit_date\": \"10/10/2024\",\n  \"chief_complaint\": \"sore throat, runny nose, mild fever — 4 days\",\n  \"blood_pressure\": \"112/68\",\n  \"heart_rate\": 78,\n  \"temperature\": 38.0,\n  \"diagnosis\": \"Upper respiratory tract infection\",\n  \"medications\": [\n    \"Amoxicillin 500mg\",\n    \"Paracetamol 1g\"\n  ],\n  \"follow_up_days\": null\n}",
+      "parsed": {
+        "patient_name": "Blessing Nwosu",
+        "gender": "Female",
+        "age": 19,
+        "visit_date": "10/10/2024",
+        "chief_complaint": "sore throat, runny nose, mild fever — 4 days",
+        "blood_pressure": "112/68",
+        "heart_rate": 78,
+        "temperature": 38.0,
+        "diagnosis": "Upper respiratory tract infection",
+        "medications": [
+          "Amoxicillin 500mg",
+          "Paracetamol 1g"
+        ],
+        "follow_up_days": null
+      },
+      "parse_error": null,
+      "ground_truth": {
+        "patient_name": "Blessing Nwosu",
+        "gender": "Female",
+        "age": 19,
+        "visit_date": "10/10/2024",
+        "chief_complaint": "sore throat, runny nose, mild fever",
+        "blood_pressure": "112/68",
+        "heart_rate": 78,
+        "temperature": 38.0,
+        "diagnosis": "Upper respiratory tract infection",
+        "medications": [
+          "Amoxicillin 500mg",
+          "Paracetamol 1g"
+        ],
+        "follow_up_days": null
+      }
+    },
+    {
+      "id": "CN009",
+      "raw_output": "",
+      "parsed": null,
+      "parse_error": "model call failed: ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+      "ground_truth": {
+        "patient_name": "Emeka",
+        "gender": "Male",
+        "age": null,
+        "visit_date": null,
+        "chief_complaint": "severe epigastric pain radiating to the back",
+        "blood_pressure": "98/60",
+        "heart_rate": 112,
+        "temperature": 37.5,
+        "diagnosis": "Acute pancreatitis",
+        "medications": [],
+        "follow_up_days": null
+      }
+    },
+    {
+      "id": "CN010",
+      "raw_output": "{\n  \"patient_name\": \"Taiwo Adeyemi\",\n  \"gender\": \"Female\",\n  \"age\": 55,\n  \"visit_date\": \"18/02/2024\",\n  \"chief_complaint\": \"Recurrent episodes of chest tightness and shortness of breath, worse at night and with exertion\",\n  \"blood_pressure\": \"124/80\",\n  \"heart_rate\": 86,\n  \"temperature\": 36.7,\n  \"diagnosis\": \"Bronchial asthma — moderate persistent\",\n  \"medications\": [\n    \"Salbutamol inhaler 2 puffs\",\n    \"Beclomethasone 200mcg\"\n  ],\n  \"follow_up_days\": 42\n}",
+      "parsed": {
+        "patient_name": "Taiwo Adeyemi",
+        "gender": "Female",
+        "age": 55,
+        "visit_date": "18/02/2024",
+        "chief_complaint": "Recurrent episodes of chest tightness and shortness of breath, worse at night and with exertion",
+        "blood_pressure": "124/80",
+        "heart_rate": 86,
+        "temperature": 36.7,
+        "diagnosis": "Bronchial asthma — moderate persistent",
+        "medications": [
+          "Salbutamol inhaler 2 puffs",
+          "Beclomethasone 200mcg"
+        ],
+        "follow_up_days": 42
+      },
+      "parse_error": null,
+      "ground_truth": {
+        "patient_name": "Taiwo Adeyemi",
+        "gender": "Female",
+        "age": 55,
+        "visit_date": "18/02/2024",
+        "chief_complaint": "chest tightness and shortness of breath",
+        "blood_pressure": "124/80",
+        "heart_rate": 86,
+        "temperature": 36.7,
+        "diagnosis": "Bronchial asthma",
+        "medications": [
+          "Salbutamol inhaler 2 puffs",
+          "Beclomethasone 200mcg"
+        ],
+        "follow_up_days": 42
+      }
+    },
+    {
+      "id": "CN011",
+      "raw_output": "",
+      "parsed": null,
+      "parse_error": "model call failed: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: ",
+      "ground_truth": {
+        "patient_name": "Yusuf Garba",
+        "gender": "Male",
+        "age": 48,
+        "visit_date": "30/06/2024",
+        "chief_complaint": "joint pain and swelling bilateral knees and ankles",
+        "blood_pressure": "132/84",
+        "heart_rate": 80,
+        "temperature": 36.6,
+        "diagnosis": "Rheumatoid arthritis",
+        "medications": [
+          "Methotrexate 15mg",
+          "Folic acid 5mg",
+          "Ibuprofen 400mg"
+        ],
+        "follow_up_days": 28
+      }
+    },
+    {
+      "id": "CN012",
+      "raw_output": "",
+      "parsed": null,
+      "parse_error": "model call failed: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: ",
+      "ground_truth": {
+        "patient_name": "Adaeze Obi",
+        "gender": "Female",
+        "age": 8,
+        "visit_date": "25/04/2024",
+        "chief_complaint": "high fever, rash, red eyes",
+        "blood_pressure": null,
+        "heart_rate": 102,
+        "temperature": 39.5,
+        "diagnosis": "Measles",
+        "medications": [
+          "Vitamin A 200000 IU",
+          "Paracetamol syrup 240mg"
+        ],
+        "follow_up_days": 7
+      }
+    },
+    {
+      "id": "CN013",
+      "raw_output": "{\n  \"patient_name\": \"Malam Suleiman\",\n  \"gender\": \"Male\",\n  \"age\": 70,\n  \"visit_date\": null,\n  \"chief_complaint\": \"Brought in unconscious\",\n  \"blood_pressure\": \"200/120\",\n  \"heart_rate\": 58,\n  \"temperature\": 36.2,\n  \"diagnosis\": \"Hypertensive emergency with possible stroke\",\n  \"medications\": [\n    \"IV Labetalol\"\n  ],\n  \"follow_up_days\": null\n}",
+      "parsed": {
+        "patient_name": "Malam Suleiman",
+        "gender": "Male",
+        "age": 70,
+        "visit_date": null,
+        "chief_complaint": "Brought in unconscious",
+        "blood_pressure": "200/120",
+        "heart_rate": 58,
+        "temperature": 36.2,
+        "diagnosis": "Hypertensive emergency with possible stroke",
+        "medications": [
+          "IV Labetalol"
+        ],
+        "follow_up_days": null
+      },
+      "parse_error": null,
+      "ground_truth": {
+        "patient_name": "Suleiman",
+        "gender": "Male",
+        "age": 70,
+        "visit_date": null,
+        "chief_complaint": "unconscious, no history available",
+        "blood_pressure": "200/120",
+        "heart_rate": 58,
+        "temperature": 36.2,
+        "diagnosis": "Hypertensive emergency",
+        "medications": [
+          "Labetalol infusion"
+        ],
+        "follow_up_days": null
+      }
+    },
+    {
+      "id": "CN014",
+      "raw_output": "",
+      "parsed": null,
+      "parse_error": "model call failed: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: ",
+      "ground_truth": {
+        "patient_name": "Grace Eze",
+        "gender": "Female",
+        "age": 36,
+        "visit_date": "07/08/2024",
+        "chief_complaint": "burning sensation during urination and increased frequency",
+        "blood_pressure": "116/74",
+        "heart_rate": 72,
+        "temperature": 36.8,
+        "diagnosis": "Urinary tract infection",
+        "medications": [
+          "Nitrofurantoin 100mg"
+        ],
+        "follow_up_days": null
+      }
+    },
+    {
+      "id": "CN015",
+      "raw_output": "",
+      "parsed": null,
+      "parse_error": "model call failed: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: ",
+      "ground_truth": {
+        "patient_name": null,
+        "gender": "Female",
+        "age": 29,
+        "visit_date": "14/11/2024",
+        "chief_complaint": "severe bleeding per vaginum",
+        "blood_pressure": "88/50",
+        "heart_rate": 124,
+        "temperature": 36.0,
+        "diagnosis": "Postpartum haemorrhage",
+        "medications": [
+          "Oxytocin infusion"
+        ],
+        "follow_up_days": null
+      }
+    },
+    {
+      "id": "CN016",
+      "raw_output": "{\n  \"patient_name\": \"Tunde Fasanya\",\n  \"gender\": \"Male\",\n  \"age\": 52,\n  \"visit_date\": \"08/01/2024\",\n  \"chief_complaint\": \"progressive difficulty swallowing — 2 months. Weight loss noted.\",\n  \"blood_pressure\": \"118/76\",\n  \"heart_rate\": 78,\n  \"temperature\": 36.4,\n  \"diagnosis\": \"Oesophageal carcinoma — to be confirmed by endoscopy\",\n  \"medications\": [],\n  \"follow_up_days\": 14\n}",
+      "parsed": {
+        "patient_name": "Tunde Fasanya",
+        "gender": "Male",
+        "age": 52,
+        "visit_date": "08/01/2024",
+        "chief_complaint": "progressive difficulty swallowing — 2 months. Weight loss noted.",
+        "blood_pressure": "118/76",
+        "heart_rate": 78,
+        "temperature": 36.4,
+        "diagnosis": "Oesophageal carcinoma — to be confirmed by endoscopy",
+        "medications": [],
+        "follow_up_days": 14
+      },
+      "parse_error": null,
+      "ground_truth": {
+        "patient_name": "Tunde Fasanya",
+        "gender": "Male",
+        "age": 52,
+        "visit_date": "08/01/2024",
+        "chief_complaint": "progressive difficulty swallowing and weight loss",
+        "blood_pressure": "118/76",
+        "heart_rate": 78,
+        "temperature": 36.4,
+        "diagnosis": "Oesophageal carcinoma",
+        "medications": [],
+        "follow_up_days": 14
+      }
+    },
+    {
+      "id": "CN017",
+      "raw_output": "{\n  \"patient_name\": \"Hadiza Usman\",\n  \"gender\": \"Female\",\n  \"age\": 23,\n  \"visit_date\": \"30/09/2024\",\n  \"chief_complaint\": \"Generalised body weakness, pallor, easy fatigability — 1 month\",\n  \"blood_pressure\": \"100/64\",\n  \"heart_rate\": 96,\n  \"temperature\": 36.5,\n  \"diagnosis\": \"Iron deficiency anaemia\",\n  \"medications\": [\n    \"Ferrous sulphate 200mg\",\n    \"Folic acid 5mg\"\n  ],\n  \"follow_up_days\": 28\n}",
+      "parsed": {
+        "patient_name": "Hadiza Usman",
+        "gender": "Female",
+        "age": 23,
+        "visit_date": "30/09/2024",
+        "chief_complaint": "Generalised body weakness, pallor, easy fatigability — 1 month",
+        "blood_pressure": "100/64",
+        "heart_rate": 96,
+        "temperature": 36.5,
+        "diagnosis": "Iron deficiency anaemia",
+        "medications": [
+          "Ferrous sulphate 200mg",
+          "Folic acid 5mg"
+        ],
+        "follow_up_days": 28
+      },
+      "parse_error": null,
+      "ground_truth": {
+        "patient_name": "Hadiza Usman",
+        "gender": "Female",
+        "age": 23,
+        "visit_date": "30/09/2024",
+        "chief_complaint": "generalised body weakness, pallor, easy fatigability",
+        "blood_pressure": "100/64",
+        "heart_rate": 96,
+        "temperature": 36.5,
+        "diagnosis": "Iron deficiency anaemia",
+        "medications": [
+          "Ferrous sulphate 200mg",
+          "Folic acid 5mg"
+        ],
+        "follow_up_days": 28
+      }
+    },
+    {
+      "id": "CN018",
+      "raw_output": "",
+      "parsed": null,
+      "parse_error": "model call failed: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: ",
+      "ground_truth": {
+        "patient_name": null,
+        "gender": "Male",
+        "age": 34,
+        "visit_date": null,
+        "chief_complaint": "road traffic accident, multiple lacerations, leg deformity",
+        "blood_pressure": "102/66",
+        "heart_rate": 118,
+        "temperature": 36.1,
+        "diagnosis": "Polytrauma",
+        "medications": [
+          "Morphine 5mg"
+        ],
+        "follow_up_days": null
+      }
+    },
+    {
+      "id": "CN019",
+      "raw_output": "",
+      "parsed": null,
+      "parse_error": "model call failed: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: ",
+      "ground_truth": {
+        "patient_name": "Chisom Nwachukwu",
+        "gender": "Female",
+        "age": 15,
+        "visit_date": "12/12/2024",
+        "chief_complaint": "recurrent loss of consciousness with jerking movements",
+        "blood_pressure": "110/70",
+        "heart_rate": 76,
+        "temperature": 36.6,
+        "diagnosis": "Epilepsy",
+        "medications": [
+          "Sodium valproate 200mg"
+        ],
+        "follow_up_days": 30
+      }
+    },
+    {
+      "id": "CN020",
+      "raw_output": "",
+      "parsed": null,
+      "parse_error": "model call failed: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: ",
+      "ground_truth": {
+        "patient_name": null,
+        "gender": "Female",
+        "age": null,
+        "visit_date": null,
+        "chief_complaint": "query severe malaria",
+        "blood_pressure": "90/58",
+        "heart_rate": 130,
+        "temperature": 40.1,
+        "diagnosis": "Severe Plasmodium falciparum malaria",
+        "medications": [
+          "Artesunate 2.4mg/kg",
+          "Paracetamol 1g"
+        ],
+        "follow_up_days": null
+      }
+    }
+  ]
+}
