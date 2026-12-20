@@ -1,6 +1,2 @@
-groq
-numpy
-pandas
-matplotlib
-seaborn
+google-genai==3.12.0
 streamlit

@@ -1,8 +1,9 @@
 # LLM Output Validator: Medical Record Extraction
 ### Evaluating the Quality of AI-Extracted Clinical Data
 
-![Python](https://img.shields.io/badge/Python-3.8+-blue)
-![Groq](https://img.shields.io/badge/Groq-LLM%20API-orange)
+![CI](https://github.com/Mubydeji/llm-output-validator/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/Python-3.11+-blue)
+![Gemini](https://img.shields.io/badge/Gemini-LLM%20API-orange)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
 
@@ -15,7 +16,7 @@ structured data from unstructured clinical notes. Before this data enters any
 pipeline or dashboard, its quality must be validated systematically.
 
 This project builds a complete validation framework that sends unstructured clinical
-notes to a Groq-hosted LLM, captures structured JSON extractions, and validates
+notes to a Gemini model, captures structured JSON extractions, and validates
 every field against ground truth using clinically appropriate rules.
 
 ---
@@ -47,23 +48,48 @@ A structured extraction prompt instructed the model to:
 - Convert follow-up duration to days consistently
 
 ### 2. LLM Extraction Pipeline
-- Model for the results below: llama-3.3-70b-versatile via Groq API. Groq retired it on 16 August 2026, so the live app now uses openai/gpt-oss-120b. The results have not been rerun on the new model.
+- The results below come from llama-3.3-70b-versatile on the Groq API, which Groq retired on 16 August 2026. They are kept for the record. The code now uses Gemini, and the 20 notes have not been rerun yet on Gemini (see "Run it again").
 - Temperature: 0.0 for deterministic outputs
 - 20 notes processed sequentially with parse error handling
 - 20/20 notes parsed successfully on first pass
 
 ### 3. Validation Framework
 Four validation functions covering all field types:
-- **String fields**: Case-insensitive partial match (≥50% keyword overlap)
+- **String fields**: Case-insensitive match on words, ignoring punctuation (≥50% of the true words found)
 - **Numeric fields**: Exact match with ±1 tolerance
 - **Float fields**: Exact match with ±0.2 tolerance
-- **List fields (medications)**: Drug name partial match per item
+- **List fields (medications)**: Drug name match per item (see the rules below)
 
 Each field scored as: `correct`, `wrong`, `missing`, or `hallucinated`
 
+Medication rules:
+
+| Model returned | Result |
+|---|---|
+| No medicines, and the note lists none | correct |
+| No medicines, but the note lists some | missing |
+| Medicines, but the note lists none | hallucinated |
+| Every listed medicine plus one the note does not list | hallucinated |
+| Some or none of the listed medicines | wrong |
+
+Two rules differ from the first version. A medication list with no match used to score "missing", but the model did return medicines, so it now scores "wrong". String matching used to count "Sepsis," and "Sepsis" as different words, so punctuation is now ignored. The old results below used the earlier rules.
+
 ---
 
-## Results
+## Run it again
+
+```
+export GEMINI_API_KEY=your-key
+make rerun
+```
+
+This sends the 20 notes in `data/notes.json` to the model, saves every raw answer to `data/results/<model>_<date>.json` with the model name, date and prompt hash, and prints the scores and every failure. `python -m llm_validator report FILE` scores a saved run without calling the API. The model comes from `LLM_MODEL` (default `gemini-3.8-flash`), so a retired model needs a settings change, not a code change. Tests use a fake model and never call the API. CI runs them on Python 3.11 to 3.13, scans the history for secrets and checks that no AI tool is named as author.
+
+The live app reads `GEMINI_API_KEY` (and optionally `LLM_MODEL`) from Streamlit secrets.
+
+---
+
+## Results (llama-3.3-70b-versatile, Groq, earlier scoring rules)
 
 ### Overall Performance
 
@@ -141,10 +167,9 @@ chief_complaint, diagnosis, follow_up_days
 | Tool | Purpose |
 |---|---|
 | Python | Core language |
-| Groq API | LLM inference (llama-3.3-70b-versatile for the results, openai/gpt-oss-120b in the live app) |
-| Pandas | Data manipulation and scoring |
-| Matplotlib | Visualisation |
-| Seaborn | Statistical plots |
+| Gemini API | LLM inference in the code and the live app (the results above used llama-3.3-70b-versatile on Groq) |
+| Pandas, Matplotlib, Seaborn | Analysis and plots in the notebook (`requirements-analysis.txt`) |
+| pytest | Offline tests |
 
 ---
 

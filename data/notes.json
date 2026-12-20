@@ -1,0 +1,392 @@
+[
+  {
+    "id": "CN001",
+    "note": "Patient: James Okafor, Male, 45 years old.\nVisited on 12/03/2024. Chief complaint: persistent chest pain for 3 days.\nBP: 145/92 mmHg. Heart rate: 88 bpm. Temperature: 37.1°C.\nDiagnosis: Hypertensive heart disease. \nPrescribed: Amlodipine 5mg once daily, Lisinopril 10mg once daily.\nFollow-up in 2 weeks.",
+    "ground_truth": {
+      "patient_name": "James Okafor",
+      "gender": "Male",
+      "age": 45,
+      "visit_date": "12/03/2024",
+      "chief_complaint": "persistent chest pain for 3 days",
+      "blood_pressure": "145/92",
+      "heart_rate": 88,
+      "temperature": 37.1,
+      "diagnosis": "Hypertensive heart disease",
+      "medications": [
+        "Amlodipine 5mg",
+        "Lisinopril 10mg"
+      ],
+      "follow_up_days": 14
+    }
+  },
+  {
+    "id": "CN002",
+    "note": "Amina Bello, F, 32. Presented 05-07-2024 with severe headache and vomiting.\nVitals: BP 110/70, HR 76, Temp 38.4C.\nImpression: Migraine with aura.\nRx: Sumatriptan 50mg PRN, Metoclopramide 10mg TDS.\nReview after 1 week.",
+    "ground_truth": {
+      "patient_name": "Amina Bello",
+      "gender": "Female",
+      "age": 32,
+      "visit_date": "05/07/2024",
+      "chief_complaint": "severe headache and vomiting",
+      "blood_pressure": "110/70",
+      "heart_rate": 76,
+      "temperature": 38.4,
+      "diagnosis": "Migraine with aura",
+      "medications": [
+        "Sumatriptan 50mg",
+        "Metoclopramide 10mg"
+      ],
+      "follow_up_days": 7
+    }
+  },
+  {
+    "id": "CN003",
+    "note": "Name: Chukwuemeka Eze. Age: 58. Sex: Male.\nDate of visit: January 20, 2024.\nComplaints: Difficulty breathing, swollen legs, fatigue for 2 weeks.\nExamination: BP 160/100 mmHg, Pulse 92/min, Temp 36.8 degrees Celsius.\nDiagnosis: Congestive heart failure.\nTreatment: Furosemide 40mg OD, Spironolactone 25mg OD, Digoxin 0.25mg OD.\nReturn visit: 3 weeks.",
+    "ground_truth": {
+      "patient_name": "Chukwuemeka Eze",
+      "gender": "Male",
+      "age": 58,
+      "visit_date": "20/01/2024",
+      "chief_complaint": "difficulty breathing, swollen legs, fatigue",
+      "blood_pressure": "160/100",
+      "heart_rate": 92,
+      "temperature": 36.8,
+      "diagnosis": "Congestive heart failure",
+      "medications": [
+        "Furosemide 40mg",
+        "Spironolactone 25mg",
+        "Digoxin 0.25mg"
+      ],
+      "follow_up_days": 21
+    }
+  },
+  {
+    "id": "CN004",
+    "note": "Fatima Abdullahi, female, 27yo. Seen today 2024-09-15.\nc/o: lower abdominal pain and vaginal discharge x 5 days.\nO/E: BP 118/76, HR 80bpm, Temp 37.9C.\nDx: Pelvic inflammatory disease.\nMeds: Doxycycline 100mg BD, Metronidazole 400mg TDS.\nReview: 2 weeks.",
+    "ground_truth": {
+      "patient_name": "Fatima Abdullahi",
+      "gender": "Female",
+      "age": 27,
+      "visit_date": "15/09/2024",
+      "chief_complaint": "lower abdominal pain and vaginal discharge",
+      "blood_pressure": "118/76",
+      "heart_rate": 80,
+      "temperature": 37.9,
+      "diagnosis": "Pelvic inflammatory disease",
+      "medications": [
+        "Doxycycline 100mg",
+        "Metronidazole 400mg"
+      ],
+      "follow_up_days": 14
+    }
+  },
+  {
+    "id": "CN005",
+    "note": "Patient brought in by family. No name given on referral slip.\nElderly male, approximately 70 years. Presented with confusion and fever.\nBP not recorded. HR around 100. Temp 39.2C.\nWorking diagnosis: Sepsis, likely urinary source.\nStarted on IV Ceftriaxone 2g daily.\nAdmission — no outpatient follow-up scheduled.",
+    "ground_truth": {
+      "patient_name": null,
+      "gender": "Male",
+      "age": 70,
+      "visit_date": null,
+      "chief_complaint": "confusion and fever",
+      "blood_pressure": null,
+      "heart_rate": 100,
+      "temperature": 39.2,
+      "diagnosis": "Sepsis",
+      "medications": [
+        "Ceftriaxone 2g"
+      ],
+      "follow_up_days": null
+    }
+  },
+  {
+    "id": "CN006",
+    "note": "Ngozi Okonkwo, F, 41. Date: 03/11/2024.\nCame in for routine diabetes review. No acute complaints.\nBP: 126/82. HR: 74. Temp: 36.5.\nHbA1c: 8.2%. FBS: 11.4 mmol/L.\nDiagnosis: Type 2 Diabetes Mellitus, poorly controlled.\nMedications continued: Metformin 1g BD, Glibenclamide 5mg OD.\nAdded: Empagliflozin 10mg OD.\nFollow-up: 1 month.",
+    "ground_truth": {
+      "patient_name": "Ngozi Okonkwo",
+      "gender": "Female",
+      "age": 41,
+      "visit_date": "03/11/2024",
+      "chief_complaint": "routine diabetes review",
+      "blood_pressure": "126/82",
+      "heart_rate": 74,
+      "temperature": 36.5,
+      "diagnosis": "Type 2 Diabetes Mellitus",
+      "medications": [
+        "Metformin 1g",
+        "Glibenclamide 5mg",
+        "Empagliflozin 10mg"
+      ],
+      "follow_up_days": 30
+    }
+  },
+  {
+    "id": "CN007",
+    "note": "Ibrahim Musa. Male. 63 years. Visit: 22nd August 2024.\nPresenting complaints: Polyuria, polydipsia, blurred vision — 3 weeks duration.\nVitals: Blood pressure 138/86 mmHg. Pulse rate 82 per minute. Temperature 36.9°C.\nAssessment: New diagnosis — Type 2 Diabetes Mellitus.\nPlan: Metformin 500mg BD to start, uptitrate in 4 weeks.\nLifestyle counselling given. Dietitian referral made.\nReview in 4 weeks.",
+    "ground_truth": {
+      "patient_name": "Ibrahim Musa",
+      "gender": "Male",
+      "age": 63,
+      "visit_date": "22/08/2024",
+      "chief_complaint": "polyuria, polydipsia, blurred vision",
+      "blood_pressure": "138/86",
+      "heart_rate": 82,
+      "temperature": 36.9,
+      "diagnosis": "Type 2 Diabetes Mellitus",
+      "medications": [
+        "Metformin 500mg"
+      ],
+      "follow_up_days": 28
+    }
+  },
+  {
+    "id": "CN008",
+    "note": "Blessing Nwosu, female, 19. Seen 10/10/2024.\nc/o: sore throat, runny nose, mild fever — 4 days.\nVitals: BP 112/68, HR 78, Temp 38.0.\nDx: Upper respiratory tract infection.\nRx: Amoxicillin 500mg TDS x 5 days, Paracetamol 1g TDS PRN.\nNo follow-up needed unless symptoms persist.",
+    "ground_truth": {
+      "patient_name": "Blessing Nwosu",
+      "gender": "Female",
+      "age": 19,
+      "visit_date": "10/10/2024",
+      "chief_complaint": "sore throat, runny nose, mild fever",
+      "blood_pressure": "112/68",
+      "heart_rate": 78,
+      "temperature": 38.0,
+      "diagnosis": "Upper respiratory tract infection",
+      "medications": [
+        "Amoxicillin 500mg",
+        "Paracetamol 1g"
+      ],
+      "follow_up_days": null
+    }
+  },
+  {
+    "id": "CN009",
+    "note": "Referred patient. Emeka, male, age unknown.\nCame in with severe epigastric pain radiating to the back.\nVitals on arrival: BP 98/60 — patient diaphoretic. HR 112. Temp 37.5.\nImpression: Acute pancreatitis. Rule out perforated peptic ulcer.\nIV access secured. IV fluids started. Nil by mouth.\nSurgical consult requested. No medications prescribed yet.\nAdmit for observation.",
+    "ground_truth": {
+      "patient_name": "Emeka",
+      "gender": "Male",
+      "age": null,
+      "visit_date": null,
+      "chief_complaint": "severe epigastric pain radiating to the back",
+      "blood_pressure": "98/60",
+      "heart_rate": 112,
+      "temperature": 37.5,
+      "diagnosis": "Acute pancreatitis",
+      "medications": [],
+      "follow_up_days": null
+    }
+  },
+  {
+    "id": "CN010",
+    "note": "Mrs Taiwo Adeyemi, 55, female. Date of consultation: 18 Feb 2024.\nComplaint: Recurrent episodes of chest tightness and shortness of breath,\nworse at night and with exertion. History of atopy.\nVitals: BP 124/80. HR 86. Temp 36.7. SpO2 96% on room air.\nDiagnosis: Bronchial asthma — moderate persistent.\nPrescribed: Salbutamol inhaler 2 puffs PRN, Beclomethasone 200mcg BD.\nFollow up in 6 weeks.",
+    "ground_truth": {
+      "patient_name": "Taiwo Adeyemi",
+      "gender": "Female",
+      "age": 55,
+      "visit_date": "18/02/2024",
+      "chief_complaint": "chest tightness and shortness of breath",
+      "blood_pressure": "124/80",
+      "heart_rate": 86,
+      "temperature": 36.7,
+      "diagnosis": "Bronchial asthma",
+      "medications": [
+        "Salbutamol inhaler 2 puffs",
+        "Beclomethasone 200mcg"
+      ],
+      "follow_up_days": 42
+    }
+  },
+  {
+    "id": "CN011",
+    "note": "Yusuf Garba. 48M. 2024-06-30.\nCC: Joint pain and swelling — bilateral knees and ankles — 6 weeks.\nVitals: BP 132/84, HR 80, T 36.6C.\nLabs: ESR 68, CRP elevated, RF positive.\nDx: Rheumatoid arthritis.\nMeds: Methotrexate 15mg weekly, Folic acid 5mg weekly, Ibuprofen 400mg TDS.\nReview: 4 weeks.",
+    "ground_truth": {
+      "patient_name": "Yusuf Garba",
+      "gender": "Male",
+      "age": 48,
+      "visit_date": "30/06/2024",
+      "chief_complaint": "joint pain and swelling bilateral knees and ankles",
+      "blood_pressure": "132/84",
+      "heart_rate": 80,
+      "temperature": 36.6,
+      "diagnosis": "Rheumatoid arthritis",
+      "medications": [
+        "Methotrexate 15mg",
+        "Folic acid 5mg",
+        "Ibuprofen 400mg"
+      ],
+      "follow_up_days": 28
+    }
+  },
+  {
+    "id": "CN012",
+    "note": "Child: Adaeze Obi. F. 8 years. Parents brought her in.\nDate: 25/04/2024. CC: High fever, rash, red eyes — 3 days.\nVitals: BP not taken (uncooperative). HR 102. Temp 39.5C.\nDx: Measles. No complications noted.\nRx: Vitamin A 200,000 IU stat, Paracetamol syrup 240mg TDS.\nIsolation advised. Review in 1 week.",
+    "ground_truth": {
+      "patient_name": "Adaeze Obi",
+      "gender": "Female",
+      "age": 8,
+      "visit_date": "25/04/2024",
+      "chief_complaint": "high fever, rash, red eyes",
+      "blood_pressure": null,
+      "heart_rate": 102,
+      "temperature": 39.5,
+      "diagnosis": "Measles",
+      "medications": [
+        "Vitamin A 200000 IU",
+        "Paracetamol syrup 240mg"
+      ],
+      "follow_up_days": 7
+    }
+  },
+  {
+    "id": "CN013",
+    "note": "Malam Suleiman, approx 70yrs, male. No date on referral.\nBrought in unconscious by relatives. No history available.\nVitals: BP 200/120. HR 58. Temp 36.2.\nCT scan ordered — results pending.\nWorking Dx: Hypertensive emergency with possible stroke.\nIV Labetalol infusion started.\nICU admission.",
+    "ground_truth": {
+      "patient_name": "Suleiman",
+      "gender": "Male",
+      "age": 70,
+      "visit_date": null,
+      "chief_complaint": "unconscious, no history available",
+      "blood_pressure": "200/120",
+      "heart_rate": 58,
+      "temperature": 36.2,
+      "diagnosis": "Hypertensive emergency",
+      "medications": [
+        "Labetalol infusion"
+      ],
+      "follow_up_days": null
+    }
+  },
+  {
+    "id": "CN014",
+    "note": "Patient: Grace Eze, 36, F. Visit date: 07/08/2024.\nPresenting with burning sensation during urination and increased frequency.\nNo fever. BP 116/74. HR 72. Temp 36.8.\nUrine dipstick: Nitrites positive, leucocytes ++.\nDx: Urinary tract infection.\nRx: Nitrofurantoin 100mg BD x 7 days.\nNo follow-up unless symptoms persist.",
+    "ground_truth": {
+      "patient_name": "Grace Eze",
+      "gender": "Female",
+      "age": 36,
+      "visit_date": "07/08/2024",
+      "chief_complaint": "burning sensation during urination and increased frequency",
+      "blood_pressure": "116/74",
+      "heart_rate": 72,
+      "temperature": 36.8,
+      "diagnosis": "Urinary tract infection",
+      "medications": [
+        "Nitrofurantoin 100mg"
+      ],
+      "follow_up_days": null
+    }
+  },
+  {
+    "id": "CN015",
+    "note": "Referred from PHC. Adult female, name withheld. Age: 29.\nDate of referral: 14/11/2024. CC: Severe bleeding per vaginum — 2 days.\nBP on arrival: 88/50 — patient pale and diaphoretic. HR 124. Temp 36.0.\nDx: Postpartum haemorrhage.\nIV access x2. Blood transfusion ordered. Oxytocin infusion started.\nEmergency obstetric care initiated. Admitted.",
+    "ground_truth": {
+      "patient_name": null,
+      "gender": "Female",
+      "age": 29,
+      "visit_date": "14/11/2024",
+      "chief_complaint": "severe bleeding per vaginum",
+      "blood_pressure": "88/50",
+      "heart_rate": 124,
+      "temperature": 36.0,
+      "diagnosis": "Postpartum haemorrhage",
+      "medications": [
+        "Oxytocin infusion"
+      ],
+      "follow_up_days": null
+    }
+  },
+  {
+    "id": "CN016",
+    "note": "Tunde Fasanya, M, 52. Seen on 2024-01-08.\nc/o: progressive difficulty swallowing — 2 months. Weight loss noted.\nBP 118/76. HR 78. Temp 36.4.\nImpression: Oesophageal carcinoma — to be confirmed by endoscopy.\nReferred to GI surgery. No medications started.\nNext appointment: after endoscopy results — approximately 2 weeks.",
+    "ground_truth": {
+      "patient_name": "Tunde Fasanya",
+      "gender": "Male",
+      "age": 52,
+      "visit_date": "08/01/2024",
+      "chief_complaint": "progressive difficulty swallowing and weight loss",
+      "blood_pressure": "118/76",
+      "heart_rate": 78,
+      "temperature": 36.4,
+      "diagnosis": "Oesophageal carcinoma",
+      "medications": [],
+      "follow_up_days": 14
+    }
+  },
+  {
+    "id": "CN017",
+    "note": "Hadiza Usman. Female. 23. Date: 30/09/2024.\nCC: Generalised body weakness, pallor, easy fatigability — 1 month.\nVitals: BP 100/64. HR 96. Temp 36.5.\nPCV: 18%. Blood film: hypochromic microcytic picture.\nDx: Iron deficiency anaemia.\nRx: Ferrous sulphate 200mg TDS, Folic acid 5mg OD.\nReview in 4 weeks with repeat PCV.",
+    "ground_truth": {
+      "patient_name": "Hadiza Usman",
+      "gender": "Female",
+      "age": 23,
+      "visit_date": "30/09/2024",
+      "chief_complaint": "generalised body weakness, pallor, easy fatigability",
+      "blood_pressure": "100/64",
+      "heart_rate": 96,
+      "temperature": 36.5,
+      "diagnosis": "Iron deficiency anaemia",
+      "medications": [
+        "Ferrous sulphate 200mg",
+        "Folic acid 5mg"
+      ],
+      "follow_up_days": 28
+    }
+  },
+  {
+    "id": "CN018",
+    "note": "Patient name not documented. Male. Age: 34.\nCame in with police escort following road traffic accident.\nMultiple lacerations. Right leg deformity. GCS 14/15.\nBP 102/66. HR 118. Temp 36.1.\nDx: Polytrauma — right femur fracture, multiple lacerations.\nIV Morphine 5mg given. IV fluids started. X-ray ordered.\nOrthopaedic consult requested. Admitted.",
+    "ground_truth": {
+      "patient_name": null,
+      "gender": "Male",
+      "age": 34,
+      "visit_date": null,
+      "chief_complaint": "road traffic accident, multiple lacerations, leg deformity",
+      "blood_pressure": "102/66",
+      "heart_rate": 118,
+      "temperature": 36.1,
+      "diagnosis": "Polytrauma",
+      "medications": [
+        "Morphine 5mg"
+      ],
+      "follow_up_days": null
+    }
+  },
+  {
+    "id": "CN019",
+    "note": "Chisom Nwachukwu. Female. 15 years. Accompanied by mother.\nDate: 12/12/2024. Complaint: recurrent episodes of loss of consciousness\nwith jerking movements — 3 episodes in past month.\nVitals: BP 110/70. HR 76. Temp 36.6.\nEEG ordered. Dx: Epilepsy — new diagnosis.\nRx: Sodium valproate 200mg BD.\nFollow up: 1 month with EEG results.",
+    "ground_truth": {
+      "patient_name": "Chisom Nwachukwu",
+      "gender": "Female",
+      "age": 15,
+      "visit_date": "12/12/2024",
+      "chief_complaint": "recurrent loss of consciousness with jerking movements",
+      "blood_pressure": "110/70",
+      "heart_rate": 76,
+      "temperature": 36.6,
+      "diagnosis": "Epilepsy",
+      "medications": [
+        "Sodium valproate 200mg"
+      ],
+      "follow_up_days": 30
+    }
+  },
+  {
+    "id": "CN020",
+    "note": "Referred case. Name: not given. Sex: female. Age: not stated.\nBrought in from rural PHC with query severe malaria.\nVitals: BP 90/58. HR 130. Temp 40.1. RDT: Positive (Pf).\nDx: Severe Plasmodium falciparum malaria with hypotension.\nRx: IV Artesunate 2.4mg/kg stat, IV fluids, Paracetamol 1g IV.\nICU admission. No outpatient follow-up.",
+    "ground_truth": {
+      "patient_name": null,
+      "gender": "Female",
+      "age": null,
+      "visit_date": null,
+      "chief_complaint": "query severe malaria",
+      "blood_pressure": "90/58",
+      "heart_rate": 130,
+      "temperature": 40.1,
+      "diagnosis": "Severe Plasmodium falciparum malaria",
+      "medications": [
+        "Artesunate 2.4mg/kg",
+        "Paracetamol 1g"
+      ],
+      "follow_up_days": null
+    }
+  }
+]

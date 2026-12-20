@@ -1,55 +1,14 @@
 import streamlit as st
-import json
-import re
-from groq import Groq
+
+from llm_validator.client import GeminiClient, model_name
+from llm_validator.parser import parse_json
+from llm_validator.prompt import FIELDS
 
 st.set_page_config(
     page_title="Clinical NLP Validator",
     page_icon="🏥",
     layout="wide"
 )
-
-FIELDS = [
-    "patient_name",
-    "gender",
-    "age",
-    "visit_date",
-    "chief_complaint",
-    "blood_pressure",
-    "heart_rate",
-    "temperature",
-    "diagnosis",
-    "medications",
-    "follow_up_days"
-]
-
-EXTRACTION_PROMPT = """You are a clinical data extraction assistant.
-Extract the following fields from the clinical note below and return ONLY a valid JSON object.
-Do not add any explanation, markdown, or text outside the JSON.
-
-Fields to extract:
-- patient_name (string or null)
-- gender (string: "Male" or "Female" or null)
-- age (integer or null)
-- visit_date (string in DD/MM/YYYY format or null)
-- chief_complaint (string or null)
-- blood_pressure (string in "systolic/diastolic" format or null)
-- heart_rate (integer or null)
-- temperature (float in Celsius or null)
-- diagnosis (string or null)
-- medications (list of strings — include drug name and dose only, e.g. "Amoxicillin 500mg")
-- follow_up_days (integer — convert weeks/months to days, or null if not mentioned)
-
-Rules:
-- Return null for any field not clearly stated in the note
-- Do not infer or guess values
-- medications must be a list even if empty
-- follow_up_days must be an integer (1 week = 7 days, 1 month = 30 days)
-
-Clinical note:
-{note}
-
-Return only the JSON object:"""
 
 SAMPLE_NOTES = {
     "Clean note (easy)": """Patient: James Okafor, Male, 45 years old.
@@ -81,39 +40,11 @@ ICU admission. No outpatient follow-up."""
 }
 
 
-def get_groq_client():
-    api_key = st.secrets.get("GROQ_API_KEY", None)
+def get_client():
+    api_key = st.secrets.get("GEMINI_API_KEY", None)
     if not api_key:
         return None
-    return Groq(api_key=api_key)
-
-
-MODEL = "openai/gpt-oss-120b"
-
-
-def extract_fields(client, note_text):
-    prompt = EXTRACTION_PROMPT.format(note=note_text)
-    response = client.chat.completions.create(
-        model=MODEL,
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0.0,
-        max_tokens=2048,
-        extra_body={"reasoning_effort": "low"}
-    )
-    return (response.choices[0].message.content or "").strip()
-
-
-def parse_json(raw):
-    try:
-        return json.loads(raw), None
-    except json.JSONDecodeError:
-        match = re.search(r"\{.*\}", raw, re.DOTALL)
-        if match:
-            try:
-                return json.loads(match.group()), None
-            except json.JSONDecodeError as e:
-                return None, str(e)
-        return None, "No JSON found in output"
+    return GeminiClient(api_key=api_key, model=st.secrets.get("LLM_MODEL", None) or model_name())
 
 
 def score_field(value):
@@ -130,7 +61,7 @@ def score_field(value):
 
 st.title("🏥 Clinical NLP Validator")
 st.markdown(
-    "Paste an unstructured clinical note below. The app sends it to a Groq-hosted LLM, "
+    "Paste an unstructured clinical note below. The app sends it to a Gemini model, "
     "extracts 11 structured fields, and validates the output quality in real time."
 )
 st.divider()
@@ -170,7 +101,7 @@ Each extracted field is checked for:
 **Fields extracted:**
 `patient_name` · `gender` · `age` · `visit_date` · `chief_complaint` · `blood_pressure` · `heart_rate` · `temperature` · `diagnosis` · `medications` · `follow_up_days`
 
-**Model:** openai/gpt-oss-120b via Groq  
+**Model:** Gemini (set in the app secrets)  
 **Temperature:** 0.0 (deterministic)  
 **Hallucination guard:** Model instructed to return null rather than guess
     """)
@@ -182,17 +113,17 @@ if run:
         st.warning("Please enter a clinical note before extracting.")
         st.stop()
 
-    client = get_groq_client()
+    client = get_client()
 
     if not client:
         st.error(
-            "Groq API key not found. Add GROQ_API_KEY to your Streamlit secrets. "
-            "Go to App Settings → Secrets and add: GROQ_API_KEY = 'your-key-here'"
+            "Gemini API key not found. Add GEMINI_API_KEY to your Streamlit secrets. "
+            "Go to App Settings → Secrets and add: GEMINI_API_KEY = 'your-key-here'"
         )
         st.stop()
 
     with st.spinner("Sending note to LLM and extracting fields..."):
-        raw_output  = extract_fields(client, note_text)
+        raw_output  = client.extract(note_text)
         parsed, err = parse_json(raw_output)
 
     if err or not parsed:
