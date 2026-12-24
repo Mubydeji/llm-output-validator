@@ -25,7 +25,7 @@ Text matches when at least half of the true words appear. Whole numbers may diff
 
 ## Results
 
-These came from `llama-3.3-70b-versatile` on Groq, which Groq retired on 16 August 2026. The code now uses Gemini. I have not yet rerun the 20 notes on Gemini. I also changed two marking rules since then: a wrong medicine list now counts as wrong, not missing, and punctuation is ignored.
+These came from `llama-3.3-70b-versatile` on Groq, which Groq retired on 16 August 2026. The code now uses Gemini. A Gemini rerun on 20 December 2026 is not complete: 8 of 20 model calls failed. On the 12 notes scored, 131 of 132 details were right and none were made up. I also changed two marking rules since then: a wrong medicine list now counts as wrong, not missing, and punctuation is ignored.
 
 | Measure | Result |
 |---|---|
